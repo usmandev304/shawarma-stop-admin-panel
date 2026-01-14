@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Gabarito', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Shawarma Stop Logo Styling */
+.shawarma-logo {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive, serif;
+  color: #000000;
+  font-weight: bold;
+  font-size: 1.75rem;
+  letter-spacing: 0.5px;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.3),
+    1px 1px 2px rgba(0, 0, 0, 0.2),
+    0 0 1px rgba(0, 0, 0, 0.1);
+  transform: perspective(100px) rotateX(2deg);
+  display: inline-block;
+}
+
+/* Custom scrollbar - Only for scrollable sections (not main page scrollbar) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #F94F33;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #E03E2A;
+}
+
+/* Menu Management scrollbar - Gray track, wider */
+.menu-scrollbar::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.menu-scrollbar::-webkit-scrollbar-track {
+  background: #D8DADC;
+  border-radius: 6px;
+}
+
+.menu-scrollbar::-webkit-scrollbar-thumb {
+  background: #F94F33;
+  border-radius: 6px;
+}
+
+.menu-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #E03E2A;
+}
+
+/* Firefox scrollbar for Menu Management */
+.menu-scrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: #F94F33 #D8DADC;
+}
+
+/* Firefox scrollbar for custom scrollable sections */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #F94F33 #F3F4F6;
+}
+
+/* Remove button outline on focus/click */
+button:focus,
+button:focus-visible,
+button:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+*:focus,
+*:focus-visible {
+  outline: none !important;
+}
+
+/* Placeholder text styling - Responsive */
+input::placeholder,
+textarea::placeholder {
+  color: #979797 !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+/* Desktop placeholder size */
+@media (min-width: 1025px) {
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 20px !important;
+  }
+}
+
+/* Small laptop placeholder size */
+@media (max-width: 1024px) {
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 17px !important;
+  }
+}
+
+/* Tablet placeholder size */
+@media (max-width: 768px) {
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 14px !important;
+  }
+}
+
+/* Mobile placeholder size */
+@media (max-width: 480px) {
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 12px !important;
+  }
+}
+
+/* Sidebar scrollbar - always hidden, but content scrollable */
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+.sidebar-scrollbar {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+/* Settings page form controls padding */
+.settings-pane input,
+.settings-pane select,
+.settings-pane textarea {
+  padding: 12px 24px !important;
+}
+
+/* Mobile alignment for review items */
+@media (max-width: 480px) {
+  .review-item-container {
+    align-items: flex-start !important;
+  }
+}
+
+/* Notifications page responsive text sizing */
+@media (max-width: 1024px) {
+  .notifications-page h1 {
+    font-size: 30px !important;
+  }
+  .notifications-page .notifications-subtitle {
+    font-size: 18px !important;
+  }
+  .notifications-page .mark-all-btn {
+    font-size: 18px !important;
+  }
+  .notifications-page .notification-action-btn {
+    font-size: 12.5px !important;
+  }
+  .notifications-page .notification-row-title {
+    font-size: 18px !important;
+  }
+  .notifications-page .notification-row-message,
+  .notifications-page .notification-row-time {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .notifications-page h1 {
+    font-size: 24px !important;
+  }
+  .notifications-page .notifications-subtitle {
+    font-size: 16px !important;
+  }
+   .notifications-page .mark-all-btn {
+    font-size: 16px !important;
+  }
+  .notifications-page .notification-action-btn {
+    font-size: 12px !important;
+  }
+  .notifications-page .notification-row-title {
+    font-size: 16px !important;
+  }
+  .notifications-page .notification-row-message,
+  .notifications-page .notification-row-time {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .notifications-page h1 {
+    font-size: 20px !important;
+  }
+  .notifications-page .notifications-subtitle {
+    font-size: 14px !important;
+  }
+  .notifications-page .mark-all-btn {
+    font-size: 14px !important;
+  }
+  .notifications-page .notification-action-btn {
+    font-size: 11px !important;
+  }
+  .notifications-page .notification-row-title {
+    font-size: 15px !important;
+  }
+  .notifications-page .notification-row-message,
+  .notifications-page .notification-row-time {
+    font-size: 14px !important;
+  }
+}
+
+/* Notification empty-state styles */
+.notification-empty-image {
+  width: 214px;
+  height: 214px;
+}
+
+.notification-empty-title {
+  font-family: 'Gabarito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.notification-empty-text {
+  font-family: 'Gabarito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #545454;
+}
+
+/* Make empty-state content smaller on tablets and mobiles */
+@media (max-width: 1024px) {
+  .notification-empty-image {
+    width: 190px;
+    height: 190px;
+  }
+  .notification-empty-title {
+    font-size: 22px;
+  }
+  .notification-empty-text {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .notification-empty-image {
+    width: 170px;
+    height: 170px;
+  }
+  .notification-empty-title {
+    font-size: 20px;
+  }
+  .notification-empty-text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-empty-image {
+    width: 150px;
+    height: 150px;
+  }
+  .notification-empty-title {
+    font-size: 18px;
+  }
+  .notification-empty-text {
+    font-size: 13px;
+  }
+}
+
+/* Login page responsive styles */
+@media (max-width: 1024px) {
+  .login-title {
+    font-size: 36px !important;
+  }
+  .login-subtitle {
+    font-size: 16px !important;
+  }
+  .login-label {
+    font-size: 14px !important;
+  }
+  .login-input {
+    font-size: 14px !important;
+  }
+  .login-dropdown-item {
+    font-size: 14px !important;
+  }
+  .login-remember-text,
+  .login-forgot-text {
+    font-size: 14px !important;
+  }
+  .login-button {
+    font-size: 14px !important;
+  }
+  .login-signup-text,
+  .login-signup-link {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-title {
+    font-size: 32px !important;
+  }
+  .login-subtitle {
+    font-size: 15px !important;
+  }
+  .login-label {
+    font-size: 14px !important;
+  }
+  .login-input {
+    font-size: 14px !important;
+  }
+  .login-dropdown-item {
+    font-size: 14px !important;
+  }
+  .login-remember-text,
+  .login-forgot-text {
+    font-size: 14px !important;
+  }
+  .login-button {
+    font-size: 14px !important;
+  }
+  .login-signup-text,
+  .login-signup-link {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-title {
+    font-size: 28px !important;
+  }
+  .login-subtitle {
+    font-size: 14px !important;
+  }
+  .login-label {
+    font-size: 13px !important;
+  }
+  .login-input {
+    font-size: 13px !important;
+  }
+  .login-dropdown-item {
+    font-size: 13px !important;
+  }
+  .login-remember-text,
+  .login-forgot-text {
+    font-size: 13px !important;
+  }
+  .login-button {
+    font-size: 13px !important;
+  }
+  .login-signup-text,
+  .login-signup-link {
+    font-size: 13px !important;
+  }
+}
+
